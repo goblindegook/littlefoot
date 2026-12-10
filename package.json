@@ -63,7 +63,7 @@
     "axe-core": "4.14.1",
     "commit-and-tag-version": "13.5.0",
     "concurrently": "10.0.7",
-    "cssnano": "9.9.0",
+    "cssnano": "10.1.1",
     "cypress": "15.21.2",
     "cypress-axe": "1.7.0",
     "cz-conventional-changelog": "^3.0.1",
