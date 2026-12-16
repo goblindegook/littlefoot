@@ -42,8 +42,24 @@
       "trailingCommas": "all"
     }
   },
+  "markdown": {
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": true
+    }
+  },
+  "html": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
   "files": {
-    "includes": ["**", "!**/.vscode", "!docs"]
+    "includes": ["**", "!**/.vscode", "!docs/**/*", "docs/**/*.md"]
   },
   "overrides": [
     {

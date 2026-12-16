@@ -31,6 +31,9 @@
     "build:site": "vite build"
   },
   "lint-staged": {
+    "*.md": [
+      "biome check --write"
+    ],
     "{src,test}/**/*.{css,js,json,ts}": [
       "biome check --write ."
     ]
@@ -49,7 +52,7 @@
     "defaults"
   ],
   "devDependencies": {
-    "@biomejs/biome": "^2.0.0",
+    "@biomejs/biome": "^2.6.7",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@rollup/plugin-commonjs": "29.0.3",
@@ -64,7 +67,7 @@
     "commit-and-tag-version": "13.5.0",
     "concurrently": "10.1.0",
     "cssnano": "9.9.0",
-    "cypress": "15.21.2",
+    "cypress": "16.3.0",
     "cypress-axe": "1.7.0",
     "cz-conventional-changelog": "^3.0.1",
     "git-cz": "^4.9.0",
@@ -82,7 +85,12 @@
     "vitest": "^5.0.0"
   },
   "resolutions": {
-    "cypress": "15.21.2"
+    "cypress": "16.3.0"
+  },
+  "overrides": {
+    "cypress-axe": {
+      "cypress": "$cypress"
+    }
   },
   "config": {
     "commitizen": {

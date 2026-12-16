@@ -74,10 +74,6 @@ function initMotion() {
   } else {
     reduceMotionMedia.addListener(applyMotionPreference)
   }
-
-  requestAnimationFrame(() => {
-    document.body.classList.add('motion-ready')
-  })
 }
 
 function initSectionNavigation() {
