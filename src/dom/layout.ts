@@ -36,11 +36,7 @@ function getArrowLeft(popover: HTMLElement, button: HTMLElement): string {
   if (!supportsAnchorPositioning()) return getLeftRelative(button) * 100 + '%'
 
   const { left, width } = button.getBoundingClientRect()
-  const centre = left + width / 2
-  const popoverWidth = popover.offsetWidth
-  const viewportWidth = document.documentElement.clientWidth
-  const popoverLeft = Math.max(0, Math.min(centre - popoverWidth / 2, viewportWidth - popoverWidth))
-  return centre - popoverLeft + 'px'
+  return left + width / 2 - popover.offsetLeft + 'px'
 }
 
 export function getLeftInPixels(content: HTMLElement, button: HTMLElement): number {
