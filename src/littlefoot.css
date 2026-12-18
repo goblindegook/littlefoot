@@ -187,6 +187,23 @@
   }
 }
 
+@supports (anchor-name: --a) {
+  @media not (--breakpoint) {
+    .littlefoot__popover,
+    .littlefoot__popover.is-above {
+      inset: auto;
+      margin: var(--popover-tooltip-size) 0;
+      justify-self: anchor-center;
+      position: fixed;
+      position-area: bottom span-all;
+    }
+
+    .littlefoot__popover.is-above {
+      position-area: top span-all;
+    }
+  }
+}
+
 @media not print {
   .littlefoot--print {
     display: none;

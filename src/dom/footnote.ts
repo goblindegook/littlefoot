@@ -6,6 +6,7 @@ import {
   type Position,
   repositionPopover,
   repositionTooltip,
+  supportsAnchorPositioning,
 } from './layout'
 
 const CLASS_ACTIVE = 'is-active'
@@ -31,6 +32,12 @@ export function createFootnote({
 }: FootnoteElements): Footnote<HTMLElement> {
   let maxHeight = 0
   let position: Position = 'above'
+
+  if (supportsAnchorPositioning()) {
+    const anchor = '--littlefoot-' + CSS.escape(id)
+    button.style.setProperty('anchor-name', anchor)
+    popover.style.setProperty('position-anchor', anchor)
+  }
 
   const isMounted = () => document.body.contains(popover)
 
@@ -87,7 +94,9 @@ export function createFootnote({
 
     resize: () => {
       if (isMounted()) {
-        popover.style.left = getLeftInPixels(content, button) + 'px'
+        if (!supportsAnchorPositioning())
+          popover.style.left = getLeftInPixels(content, button) + 'px'
+
         wrapper.style.maxWidth = content.offsetWidth + 'px'
         repositionTooltip(popover, button)
       }

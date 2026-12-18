@@ -29,6 +29,20 @@ function getLeftRelative(element: HTMLElement): number {
   return left / window.innerWidth
 }
 
+export const supportsAnchorPositioning = (): boolean =>
+  window.CSS?.supports?.('anchor-name', '--a') ?? false
+
+function getArrowLeft(popover: HTMLElement, button: HTMLElement): string {
+  if (!supportsAnchorPositioning()) return getLeftRelative(button) * 100 + '%'
+
+  const { left, width } = button.getBoundingClientRect()
+  const centre = left + width / 2
+  const popoverWidth = popover.offsetWidth
+  const viewportWidth = document.documentElement.clientWidth
+  const popoverLeft = Math.max(0, Math.min(centre - popoverWidth / 2, viewportWidth - popoverWidth))
+  return centre - popoverLeft + 'px'
+}
+
 export function getLeftInPixels(content: HTMLElement, button: HTMLElement): number {
   const maxWidth = content.offsetWidth
   const leftRelative = getLeftRelative(button)
@@ -66,9 +80,8 @@ export function repositionPopover(
   if (current !== next) {
     removeClass(popover, 'is-' + current)
     addClass(popover, 'is-' + next)
-    const transformX = getLeftRelative(button) * 100 + '%'
-    const transformY = next === 'above' ? '100%' : '0'
-    popover.style.transformOrigin = transformX + ' ' + transformY
+    popover.style.transformOrigin =
+      getArrowLeft(popover, button) + ' ' + (next === 'above' ? '100%' : '0')
   }
 
   return [next, room]
@@ -78,6 +91,6 @@ export function repositionTooltip(popover: HTMLElement, button: HTMLElement): vo
   const tooltip = popover.querySelector<HTMLElement>('.' + CLASS_TOOLTIP)
 
   if (tooltip) {
-    tooltip.style.left = getLeftRelative(button) * 100 + '%'
+    tooltip.style.left = getArrowLeft(popover, button)
   }
 }
