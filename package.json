@@ -67,7 +67,7 @@
     "commit-and-tag-version": "13.6.0",
     "concurrently": "10.1.0",
     "cssnano": "9.9.0",
-    "cypress": "16.6.0",
+    "cypress": "16.7.0",
     "cypress-axe": "1.7.0",
     "cz-conventional-changelog": "^6.0.0",
     "git-cz": "^4.9.0",
@@ -85,7 +85,7 @@
     "vitest": "^5.0.0"
   },
   "resolutions": {
-    "cypress": "16.6.0"
+    "cypress": "16.7.0"
   },
   "overrides": {
     "cypress-axe": {
